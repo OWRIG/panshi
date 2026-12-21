@@ -31,16 +31,16 @@
 
 ## 技术栈（已经定好，不要替换）
 
-| 用途 | 选型 |
-|---|---|
-| 前端 | React + TypeScript，Vite 构建 |
-| 页面路由 | TanStack Router（文件即路由） |
+| 用途     | 选型                             |
+| -------- | -------------------------------- |
+| 前端     | React + TypeScript，Vite 构建    |
+| 页面路由 | TanStack Router（文件即路由）    |
 | 请求数据 | TanStack Query + Hono RPC 客户端 |
-| 界面组件 | shadcn/ui + Tailwind CSS |
-| 后端 | Hono（运行在 Node.js 上） |
-| 数据库 | SQLite + Drizzle ORM |
-| 数据校验 | zod（前后端共用） |
-| 检查 | TypeScript + Biome + Vitest |
+| 界面组件 | shadcn/ui + Tailwind CSS         |
+| 后端     | Hono（运行在 Node.js 上）        |
+| 数据库   | SQLite + Drizzle ORM             |
+| 数据校验 | zod（前后端共用）                |
+| 检查     | TypeScript + Biome + Vitest      |
 
 - 不引入和上面同类的其他库（例如 axios、Redux、Prisma、Express、ESLint、Prettier、其他 UI 组件库）。
 - 确实需要新依赖时（例如图表、Excel 导入导出），选下载量大、维护活跃的库，并告诉用户加了什么、为什么。
@@ -77,17 +77,17 @@ data/                    SQLite 数据文件和备份（不提交到 git）
 
 ## 常用命令
 
-| 命令 | 作用 |
-|---|---|
-| `pnpm dev` | 启动开发环境（前端 + 后端），访问地址以终端打印的为准 |
-| `pnpm check` | 完整检查：类型、代码规范、测试 |
-| `pnpm fix` | 自动修复格式问题 |
-| `pnpm db:generate` | 改完 schema.ts 后生成迁移文件 |
-| `pnpm db:migrate` | 立即把数据库升级到最新结构 |
-| `pnpm db:backup` | 备份数据库到 data/backups/ |
-| `pnpm db:studio` | 在浏览器里查看、编辑数据 |
-| `pnpm build` / `pnpm start` | 打包 / 上线运行（一个进程同时提供页面和接口） |
-| `pnpm dlx shadcn@latest add <组件>` | 添加界面组件 |
+| 命令                                | 作用                                                  |
+| ----------------------------------- | ----------------------------------------------------- |
+| `pnpm dev`                          | 启动开发环境（前端 + 后端），访问地址以终端打印的为准 |
+| `pnpm check`                        | 完整检查：类型、代码规范、测试                        |
+| `pnpm fix`                          | 自动修复格式问题                                      |
+| `pnpm db:generate`                  | 改完 schema.ts 后生成迁移文件                         |
+| `pnpm db:migrate`                   | 立即把数据库升级到最新结构                            |
+| `pnpm db:backup`                    | 备份数据库到 data/backups/                            |
+| `pnpm db:studio`                    | 在浏览器里查看、编辑数据                              |
+| `pnpm build` / `pnpm start`         | 打包 / 上线运行（一个进程同时提供页面和接口）         |
+| `pnpm dlx shadcn@latest add <组件>` | 添加界面组件                                          |
 
 ## 写法约定
 
@@ -126,6 +126,7 @@ data/                    SQLite 数据文件和备份（不提交到 git）
 
 - 每个接口文件都要有测试，至少覆盖：正常流程、参数不合法（400）、记录不存在（404）。
 - 用 `app.request()` 调接口，不需要启动服务器；测试自动使用内存数据库，不会影响开发数据。
+- 调用外部 HTTP 接口时，在测试里用 MSW 拦截请求，覆盖成功、500 和超时降级。参考 `src/server/external-api.test.ts`，不要在业务代码里写 mock 分支。
 
 ## 完成标准
 
@@ -147,11 +148,11 @@ data/                    SQLite 数据文件和备份（不提交到 git）
 
 `.agents/skills/` 里有具体任务的详细步骤和验证过的参考代码。遇到对应任务时，先读 skill 再动手：
 
-| skill | 什么时候用 |
-|---|---|
+| skill       | 什么时候用                                                       |
+| ----------- | ---------------------------------------------------------------- |
 | new-feature | 新增一个业务功能（数据表 + 接口 + 页面），包括表单、表格、编辑页 |
-| db-change | 修改已经存在的数据表：加字段、改名、删字段、改类型、删表 |
-| add-auth | 给项目加上登录功能 |
+| db-change   | 修改已经存在的数据表：加字段、改名、删字段、改类型、删表         |
+| add-auth    | 给项目加上登录功能                                               |
 
 ## 示例模块
 

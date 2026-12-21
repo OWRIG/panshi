@@ -98,4 +98,5 @@ references/src/
 - **queryKey 以功能名开头**：`["customers", "list", q]`、`["customers", "detail", id]`。这样一次 invalidate `["customers"]` 就能刷新列表和详情。
 - **列表处理三种状态**：加载中、出错、没有数据（搜索没结果时的提示和“还没有数据”要区分）。
 - **测试至少覆盖**：正常新增和查询、参数不合法返回 400、记录不存在返回 404。
+- 调用外部 HTTP 接口时，在测试里用 MSW 拦截请求，覆盖成功、500 和超时降级。参考 `src/server/external-api.test.ts`，不要在业务代码里写 mock 分支。
 - 如果项目已经加了登录（有 `src/server/test-utils.ts`），测试里用 `signedInRequest()` 代替 `app.request`，写法见现有的测试文件。

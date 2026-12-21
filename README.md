@@ -59,30 +59,30 @@ pnpm dev
 
 ## 常用命令
 
-| 命令 | 作用 |
-|---|---|
-| `pnpm dev` | 启动开发环境 |
-| `pnpm check` | 完整检查（类型、代码规范、测试） |
-| `pnpm fix` | 自动修复格式问题 |
-| `pnpm db:generate` | 修改数据表定义后，生成迁移文件 |
-| `pnpm db:migrate` | 把数据库升级到最新结构 |
-| `pnpm db:backup` | 备份数据库到 `data/backups/` |
-| `pnpm db:studio` | 在浏览器里查看和编辑数据 |
-| `pnpm build` | 打包 |
-| `pnpm start` | 上线运行 |
+| 命令               | 作用                             |
+| ------------------ | -------------------------------- |
+| `pnpm dev`         | 启动开发环境                     |
+| `pnpm check`       | 完整检查（类型、代码规范、测试） |
+| `pnpm fix`         | 自动修复格式问题                 |
+| `pnpm db:generate` | 修改数据表定义后，生成迁移文件   |
+| `pnpm db:migrate`  | 把数据库升级到最新结构           |
+| `pnpm db:backup`   | 备份数据库到 `data/backups/`     |
+| `pnpm db:studio`   | 在浏览器里查看和编辑数据         |
+| `pnpm build`       | 打包                             |
+| `pnpm start`       | 上线运行                         |
 
 ## 技术栈
 
-| 用途 | 选型 | 为什么 |
-|---|---|---|
-| 前端 | React + TypeScript + Vite | 最主流，AI 最熟悉 |
-| 页面路由 | TanStack Router | 链接写错了能在检查时发现 |
-| 请求数据 | TanStack Query + Hono RPC | 前端直接拿到后端接口的类型，对接不会对错字段 |
-| 界面 | shadcn/ui + Tailwind CSS | 组件代码在项目里，想改随时能改 |
-| 后端 | Hono | 轻量，和前端共享类型 |
-| 数据库 | SQLite + Drizzle | 一个文件就是整个数据库，零安装；表结构改动有迁移记录 |
-| 校验 | zod | 同一份规则，前端提交前和后端接收时都用 |
-| 检查 | TypeScript + Biome + Vitest | 合成一条 `pnpm check` |
+| 用途     | 选型                        | 为什么                                                         |
+| -------- | --------------------------- | -------------------------------------------------------------- |
+| 前端     | React + TypeScript + Vite   | 最主流，AI 最熟悉                                              |
+| 页面路由 | TanStack Router             | 链接写错了能在检查时发现                                       |
+| 请求数据 | TanStack Query + Hono RPC   | 前端直接拿到后端接口的类型，对接不会对错字段                   |
+| 界面     | shadcn/ui + Tailwind CSS    | 组件代码在项目里，想改随时能改                                 |
+| 后端     | Hono                        | 轻量，和前端共享类型                                           |
+| 数据库   | SQLite + Drizzle            | 一个文件就是整个数据库，零安装；表结构改动有迁移记录           |
+| 校验     | zod                         | 同一份规则，前端提交前和后端接收时都用                         |
+| 检查     | TypeScript + Biome + Vitest | `pnpm check` 一次验完，测试用 MSW 模拟外部服务成功、报错和超时 |
 
 ## 目录结构
 
