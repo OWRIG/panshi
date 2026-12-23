@@ -31,16 +31,16 @@
 
 ## 技术栈（已经定好，不要替换）
 
-| 用途     | 选型                             |
-| -------- | -------------------------------- |
-| 前端     | React + TypeScript，Vite 构建    |
-| 页面路由 | TanStack Router（文件即路由）    |
-| 请求数据 | TanStack Query + Hono RPC 客户端 |
-| 界面组件 | shadcn/ui + Tailwind CSS         |
-| 后端     | Hono（运行在 Node.js 上）        |
-| 数据库   | SQLite + Drizzle ORM             |
-| 数据校验 | zod（前后端共用）                |
-| 检查     | TypeScript + Biome + Vitest      |
+| 用途     | 选型                                 |
+| -------- | ------------------------------------ |
+| 前端     | React + TypeScript，Vite 构建        |
+| 页面路由 | TanStack Router（文件即路由）        |
+| 请求数据 | TanStack Query + Hono RPC 客户端     |
+| 界面组件 | shadcn/ui + Tailwind CSS             |
+| 后端     | Hono（运行在 Node.js 上）            |
+| 数据库   | SQLite + Drizzle ORM                 |
+| 数据校验 | zod（前后端共用）                    |
+| 检查     | TypeScript + Oxlint + Oxfmt + Vitest |
 
 - 不引入和上面同类的其他库（例如 axios、Redux、Prisma、Express、ESLint、Prettier、其他 UI 组件库）。
 - 确实需要新依赖时（例如图表、Excel 导入导出），选下载量大、维护活跃的库，并告诉用户加了什么、为什么。
@@ -80,14 +80,19 @@ data/                    SQLite 数据文件和备份（不提交到 git）
 | 命令                                | 作用                                                  |
 | ----------------------------------- | ----------------------------------------------------- |
 | `pnpm dev`                          | 启动开发环境（前端 + 后端），访问地址以终端打印的为准 |
-| `pnpm check`                        | 完整检查：类型、代码规范、测试                        |
-| `pnpm fix`                          | 自动修复格式问题                                      |
+| `pnpm check`                        | 完整检查：路由生成、类型、代码规范、格式、测试        |
+| `pnpm lint`                         | 用 Oxlint 结合 TypeScript 类型检查代码                |
+| `pnpm format`                       | 用 Oxfmt 格式化并整理导入和 Tailwind 类名             |
+| `pnpm format:check`                 | 只检查格式，不改文件                                  |
+| `pnpm fix`                          | 自动修复可处理的规范问题并格式化                      |
 | `pnpm db:generate`                  | 改完 schema.ts 后生成迁移文件                         |
 | `pnpm db:migrate`                   | 立即把数据库升级到最新结构                            |
 | `pnpm db:backup`                    | 备份数据库到 data/backups/                            |
 | `pnpm db:studio`                    | 在浏览器里查看、编辑数据                              |
 | `pnpm build` / `pnpm start`         | 打包 / 上线运行（一个进程同时提供页面和接口）         |
 | `pnpm dlx shadcn@latest add <组件>` | 添加界面组件                                          |
+
+Oxfmt 仍处于 Beta 阶段，模板锁定精确版本，避免小版本升级引发全仓格式变化。升级时单独运行 `pnpm add -DE oxfmt@latest` 和 `pnpm format`，审阅差异后运行 `pnpm check`。
 
 ## 写法约定
 
@@ -133,7 +138,7 @@ data/                    SQLite 数据文件和备份（不提交到 git）
 每次改完代码，**必须运行 `pnpm check` 并且全部通过**，才能告诉用户完成了。
 
 - 格式问题先运行 `pnpm fix`。
-- 其他报错要修真正的原因。**不许**用 `any`、`@ts-ignore`、`@ts-expect-error`、`biome-ignore`、删除或跳过测试等方式让检查通过。
+- 其他报错要修真正的原因。**不许**用 `any`、`@ts-ignore`、`@ts-expect-error`、`oxlint-disable`、删除或跳过测试等方式让检查通过。
 - 同一个问题修了三次还过不去，停下来，用业务语言向用户说明卡在哪里。
 
 ## 禁止事项

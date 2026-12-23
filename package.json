@@ -3,21 +3,20 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@11.19.0",
-  "engines": {
-    "node": ">=22.12"
-  },
   "scripts": {
     "dev": "concurrently -n web,api -c cyan,magenta \"vite\" \"tsx watch --clear-screen=false src/server/index.ts\"",
     "build": "vite build",
     "start": "NODE_ENV=production tsx src/server/index.ts",
-    "check": "NODE_OPTIONS=--no-warnings tsr generate && tsc --noEmit && biome check . && vitest run",
-    "fix": "biome check --write .",
+    "check": "NODE_OPTIONS=--no-warnings tsr generate && tsc --noEmit && pnpm lint && pnpm format:check && vitest run",
+    "fix": "oxlint --type-aware --fix && pnpm format",
     "test": "vitest",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx src/server/db/migrate.ts",
     "db:backup": "tsx src/server/db/backup.ts",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "lint": "oxlint --type-aware --deny-warnings",
+    "format": "oxfmt --write",
+    "format:check": "oxfmt --check"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
@@ -40,7 +39,6 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/router-cli": "^1.168.2",
     "@tanstack/router-plugin": "^1.170.1",
@@ -52,9 +50,16 @@
     "concurrently": "^10.1.0",
     "drizzle-kit": "^0.31.11",
     "msw": "^3.0.12",
+    "oxfmt": "0.84.0",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
-  }
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "packageManager": "pnpm@11.19.0"
 }

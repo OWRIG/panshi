@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 120,
+  "semi": false,
+  "sortImports": { "newlinesBetween": false },
+  "sortTailwindcss": { "stylesheet": "./src/web/index.css", "functions": ["cn", "cva"] },
+  "ignorePatterns": ["dist/**", "data/**", "drizzle/**", ".agents/**", "src/web/routeTree.gen.ts", "pnpm-lock.yaml"],
+}
